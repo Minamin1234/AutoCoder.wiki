@@ -39,7 +39,7 @@ void IDataEditing.FinishedEditingData(){}
 void IDataEditing.OpenCreateWindow()
 void IDataEditing.OpenCreateWindow(ACObject targetdata)
 ```
-* `SetSubWindow(Window nwindow)`は変数`SubWindow`にサブウィンドウを登録を行います。
+* `SetSubWindow(Window nwindow)`は変数`SubWindow`にサブウィンドウの登録を行います。
 サブウィンドウの表示は行いません。
 * `ClearSubWindow()`は変数`SubWindow`のウィンドウを取り除きます。
 これも同様に、ウィンドウの非表示は行いません。
