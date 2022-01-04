@@ -68,3 +68,21 @@ private void WClosing(object sender, System.ComponentModel.CancelEventArgs e)
 * `BClicked(object sender, RoutedEventArgs e)`はウィンドウ内のどれかのボタンが押された時に呼ばれるイベント。
 
 * `WClosing(object sender, System.ComponentModel.CancelEventArgs e)`はこのウィンドウが閉じられる時に呼ばれるイベント。
+
+## 具体的なクラスの利用方法
+### 利用にあたっての前提条件
+* `MainWindow`にはインタフェース`IDataEditing`を実装している。
+* `MainWindow`には、`SourceFile`クラスを扱い、本クラスに渡す事ができる。
+
+### 名前空間データ管理クラスの初期化
+1. 引数2の初期化メゾットを呼び出します。<br>
+(引数0のメゾット`NmspManagerWindow()`は推奨されず、正常に初期化できません。)
+```cs
+var sample = new NmspManagerWindow(MainWindow,SourceFile);
+```
+* 注意点
+<br>
+引数に渡す値には必ずnullチェックを行いましょう。`null`が渡された場合には例外が発生します。<br>
+nullのチェックが実施できない場合には、例外をハンドルしておく必要があります。
+<br>
+2. 呼び出したウィンドウインスタンスをメインウィンドウにサブウィンドウとして登録する。<br><br>
